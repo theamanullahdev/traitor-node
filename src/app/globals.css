@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #07090e;
+  --color-parchment: #ece4d0;
+  --color-ember: #e5484d;
+  --color-gold: #d4a72c;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 55% 45%, #121826 0%, transparent 65%),
+    var(--color-night);
+  color: var(--color-parchment);
+}
+
+.envoy {
+  transition: transform 140ms linear;
+}
+
+/* Text that sits straight on the map needs a soft shadow, not a box. */
+.on-map {
+  text-shadow: 0 1px 12px var(--color-night), 0 0 2px var(--color-night);
+}
