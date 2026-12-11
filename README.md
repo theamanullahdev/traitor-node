@@ -4,6 +4,8 @@ Twelve holdfasts carry the realm's envoys. Houses swear pacts and break them. On
 
 Built for Arioron Think 2026 (theme: power, alliances, betrayal).
 
+**Play it:** https://traitor-node.vercel.app
+
 ## How to play
 
 1. Pick a rank: Squire, Knight, Spymaster.
