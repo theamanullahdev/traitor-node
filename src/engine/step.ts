@@ -44,6 +44,11 @@ function spawn(world: World): void {
   let dst = pick(world.rng, honest);
   while (dst === src) dst = pick(world.rng, honest);
 
+  launch(world, src, dst);
+}
+
+/** Put a new envoy on the road from src to dst. Returns it so callers can follow it. */
+export function launch(world: World, src: RouterId, dst: RouterId, traced = false): Packet {
   const packet: Packet = {
     id: world.nextPacketId++,
     src,
@@ -57,10 +62,12 @@ function spawn(world: World): void {
     arriveTick: world.tick,
     status: "moving",
     lost: false,
+    traced,
   };
   world.stats.sent++;
   world.packets.push(packet);
   forward(world, packet, src);
+  return packet;
 }
 
 function arrive(world: World, p: Packet): void {

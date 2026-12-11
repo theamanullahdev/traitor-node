@@ -4,15 +4,24 @@ Twelve holdfasts carry the realm's envoys. Houses swear pacts and break them. On
 
 Built for Arioron Think 2026 (theme: power, alliances, betrayal).
 
+## How to play
+
+1. Pick a rank: Squire, Knight, Spymaster.
+2. Tap a holdfast and ask it something. Each question costs one inquiry:
+   - **Audit its ledger**: what it claims it sent vs what neighbours received
+   - **Inspect its seals**: envoys it passed on with impossible TTLs
+   - **Ask whom it suspects**: loyal holdfasts point at real evidence, the traitor lies
+   - **Send a marked envoy**: follow one packet on its real road, like traceroute
+3. Answers land in your casebook. Mark who you trust and who you suspect.
+4. Accuse. A wrong guess exiles a loyal holdfast. Run out of accusations and the realm falls.
+
+Score and rank depend on how few questions and wrong guesses you needed.
+
 ## How it works
 
-Each holdfast is a router. Envoys are packets. Alliances lower route costs, so traffic follows the pacts. The traitor:
+Each holdfast is a router. Envoys are packets. Alliances lower route costs, so traffic follows the pacts. The traitor advertises cheap roads to pull traffic in (like a route hijack), then drops, redirects, or TTL-poisons what it carries.
 
-- advertises cheap roads to pull traffic in (like a route hijack)
-- then drops, redirects, or TTL-poisons what it carries
-- and lies in council to frame its neighbours
-
-The player catches it with real network evidence: ledger gaps (claimed sends vs received), impossible TTLs, detours off the promised path, and failure tomography.
+Works on phones and desktops.
 
 ## Run
 
@@ -33,7 +42,11 @@ src/engine/      pure TypeScript simulation, no React
   step.ts        one tick: spawn, move, betray
   routing.ts     Dijkstra next hops, alliance and lure costs
   evidence.ts    what the player can measure
-  council.ts     what routers say (scripted, LLM later)
-src/components/  board, inspector, council, controls
-src/hooks/       useWorld: ticks the simulation
+  investigate.ts the questions a player can ask (add new ones here)
+  difficulty.ts  ranks and network noise
+  fieldNotes.ts  real-world networking notes per clue
+  council.ts     rumours routers spread (scripted, LLM later)
+src/game/        session: inquiries, accusations, casebook, score
+src/components/  start screen, board, holdfast panel, casebook, end screen
+src/hooks/       useGame: ticks the simulation
 ```

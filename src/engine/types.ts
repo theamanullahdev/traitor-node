@@ -41,6 +41,8 @@ export interface Packet {
   status: PacketStatus;
   /** Lost on the wire: counts as sent, never as received. */
   lost: boolean;
+  /** A marked envoy the player sent to follow. */
+  traced?: boolean;
   endedAt?: RouterId;
 }
 

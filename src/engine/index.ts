@@ -1,7 +1,11 @@
 export * from "./types.ts";
 export { createWorld, accuse, routerName, DEFAULT_CONFIG, MODES } from "./world.ts";
-export { step } from "./step.ts";
+export { step, launch } from "./step.ts";
 export { gatherEvidence, rankSuspects } from "./evidence.ts";
 export type { RouterEvidence, NeighborLedger } from "./evidence.ts";
 export { MAP } from "./topology.ts";
 export { allied, linkKey } from "./routing.ts";
+export { investigate, QUESTIONS } from "./investigate.ts";
+export type { Clue, ClueKind, Question, LedgerClue, SealsClue, SuspectClue, TraceClue } from "./investigate.ts";
+export { DIFFICULTIES, type Difficulty } from "./difficulty.ts";
+export { FIELD_NOTES, type FieldNote } from "./fieldNotes.ts";
