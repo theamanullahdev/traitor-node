@@ -30,7 +30,8 @@ export function HoldfastPanel({ world, session, selected, onClose, onAsk, onMark
   const exiled = session.exiled.includes(selected);
   const mark = session.marks[selected];
   const over = Boolean(session.outcome);
-  const latest = session.casebook[0]?.clue.target === selected ? session.casebook[0].clue : null;
+  const latestEntry = session.casebook[0]?.clue.target === selected ? session.casebook[0] : null;
+  const latest = latestEntry?.clue ?? null;
 
   return (
     <section className={shell}>
@@ -54,7 +55,7 @@ export function HoldfastPanel({ world, session, selected, onClose, onAsk, onMark
           {latest && (
             <div className="mt-4 border-l-2 border-gold pl-3">
               <div className={label}>Latest answer</div>
-              <ClueView world={world} clue={latest} onSelect={() => {}} />
+              <ClueView world={world} clue={latest} onSelect={() => {}} voiced={latestEntry ? session.voices[latestEntry.id] : undefined} />
             </div>
           )}
 

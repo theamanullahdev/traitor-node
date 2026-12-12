@@ -23,7 +23,7 @@ export function Casebook({ world, session, onSelect }: { world: World; session: 
               <button className="underline-offset-2 hover:underline" onClick={() => onSelect(clue.target)}>{name(clue.target)}</button>
             </div>
             <p className="mt-1 font-display text-sm italic opacity-60">&ldquo;{q.ask}&rdquo;</p>
-            <div className="mt-1"><ClueView world={world} clue={clue} onSelect={onSelect} /></div>
+            <div className="mt-1"><ClueView world={world} clue={clue} onSelect={onSelect} voiced={session.voices[id]} /></div>
             {note && (
               <details className="mt-2 text-xs opacity-70">
                 <summary className="cursor-pointer text-gold">In real networks: {note.title}</summary>

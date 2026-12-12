@@ -7,10 +7,12 @@ interface Props {
   world: World;
   clue: Clue;
   onSelect: (id: RouterId) => void;
+  /** AI-voiced wording, when one has arrived. */
+  voiced?: string;
 }
 
 /** One answer from the casebook. Add a case here when a new question type is added. */
-export function ClueView({ world, clue, onSelect }: Props) {
+export function ClueView({ world, clue, onSelect, voiced }: Props) {
   const name = (id: RouterId) => world.routers.find((r) => r.id === id)!.name;
 
   switch (clue.kind) {
@@ -39,7 +41,8 @@ export function ClueView({ world, clue, onSelect }: Props) {
     case "suspect":
       return (
         <p className="font-display text-lg leading-snug">
-          &ldquo;{clue.reason}&rdquo;
+          &ldquo;{voiced ?? clue.reason}&rdquo;
+          {voiced && <span className="ml-2 align-middle text-[10px] uppercase tracking-[0.18em] not-italic opacity-40">AI voice</span>}
           {clue.named && (
             <button onClick={() => onSelect(clue.named!)} className="ml-2 text-sm not-italic text-gold hover:underline">
               → {name(clue.named)}

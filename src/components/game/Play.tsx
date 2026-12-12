@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { ClueKind, RouterId } from "@/engine/index.ts";
 import type { GameApi } from "@/hooks/useGame";
 import { accuseHoldfast, ask, toggleMark, type Mark } from "@/game/session";
+import { voiceLine } from "@/lib/voice/client";
 import { Board } from "./Board";
 import { Hud } from "./Hud";
 import { HoldfastPanel } from "./HoldfastPanel";
@@ -17,10 +18,22 @@ export function Play({ api }: { api: GameApi }) {
   const [tab, setTab] = useState<"case" | "rumours">("case");
 
   const onAsk = (kind: ClueKind) => {
-    if (selected && ask(session, world, kind, selected)) {
-      setTab("case");
-      api.refresh();
-    }
+    const clue = selected ? ask(session, world, kind, selected) : null;
+    if (!clue) return;
+    setTab("case");
+    api.refresh();
+    if (clue.kind !== "suspect") return;
+    // Only testimony is voiced: one small request per question, at most a handful per game.
+    const entryId = session.casebook[0].id;
+    const r = world.routers.find((x) => x.id === clue.target)!;
+    const h = world.houses.find((x) => x.id === r.house)!;
+    const named = clue.named ? world.routers.find((x) => x.id === clue.named)!.name : undefined;
+    voiceLine({ speaker: r.name, house: h.name, motto: h.motto, loyal: r.id !== world.traitor.id, fact: clue.reason, named }).then((line) => {
+      if (line) {
+        session.voices[entryId] = line;
+        api.refresh();
+      }
+    });
   };
   const onMark = (mark: Mark) => {
     if (!selected) return;

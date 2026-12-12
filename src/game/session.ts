@@ -22,6 +22,8 @@ export interface Session {
   casebook: CaseEntry[];
   marks: Record<RouterId, Mark>;
   exiled: RouterId[];
+  /** AI-voiced wording of an answer, by casebook entry id. */
+  voices: Record<number, string>;
   outcome: Outcome | null;
 }
 
@@ -33,6 +35,7 @@ export function newSession(difficulty: Difficulty): Session {
     casebook: [],
     marks: {},
     exiled: [],
+    voices: {},
     outcome: null,
   };
 }
