@@ -7,7 +7,8 @@ import type { VoiceResponse } from "@/lib/voice/types";
  * Env: OPENROUTER_API_KEY (required for AI lines), OPENROUTER_MODELS (optional, comma separated, tried in order).
  * With no key, or on any failure, it answers { line: null } and the game shows the scripted line.
  */
-const DEFAULT_MODELS = "meta-llama/llama-3.3-70b-instruct:free,google/gemma-3-27b-it:free,mistralai/mistral-small-3.1-24b-instruct:free";
+// Checked against openrouter.ai/api/v1/models on 13 Dec 2026. Free model ids change, so override with OPENROUTER_MODELS.
+const DEFAULT_MODELS = "nvidia/nemotron-3-ultra-550b-a55b:free,nvidia/nemotron-3.5-super-vl:free,nvidia/nemotron-3.5-lightning:free";
 const PER_MINUTE = 20;
 const hits = new Map<string, { n: number; reset: number }>();
 
@@ -45,7 +46,14 @@ export async function POST(req: Request) {
         "X-Title": "Traitor Node",
       },
       // `models` lets OpenRouter fall through to the next free model if one is busy.
-      body: JSON.stringify({ models, messages: buildMessages(input), max_tokens: 70, temperature: 0.9 }),
+      // Reasoning off: these models otherwise spend the token budget thinking and return no line.
+      body: JSON.stringify({
+        models,
+        messages: buildMessages(input),
+        max_tokens: 90,
+        temperature: 0.9,
+        reasoning: { enabled: false },
+      }),
     });
     if (!res.ok) return reply({ line: null, reason: "failed" });
     const data = await res.json();
